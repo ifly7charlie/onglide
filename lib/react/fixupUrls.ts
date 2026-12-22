@@ -3,6 +3,12 @@ import {groupForHost} from './domainGroups';
 
 const httpsTest = new RegExp(/^(https|wss)/i, 'i');
 
+// The class comes from the page URL and baseTime/scoreId from the websocket.
+// Encoding keeps each one a single path segment, so none of them can change
+// the host or path that is requested. Channel names are alphanumeric and the
+// others are numeric, so this is a no-op for every valid value.
+const seg = (s: string | number) => encodeURIComponent(String(s));
+
 export function oldTracksUrl(vc: ClassName, datecode: Datecode, baseTime: string, scoreId: string) {
     const hn = process.env.NEXT_PUBLIC_HISTORY_HOST || process.env.NEXT_PUBLIC_WEBSOCKET_HOST || window.location.host;
     //    console.log('oldTracksUrl', hn);
@@ -12,7 +18,7 @@ export function oldTracksUrl(vc: ClassName, datecode: Datecode, baseTime: string
     // snapshot cache would return the pre-rescore body. Mirrors oldScoresUrl.
     return (
         (httpsTest.test(window.location.protocol) || httpsTest.test(process.env.NEXT_PUBLIC_HISTORY_HOST ?? '') || httpsTest.test(process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX ?? '') ? 'https://' : 'http://') +
-        `${hn}/tracks/${(vc + datecode + '.' + baseTime).toUpperCase()}/${scoreId || 0}.bin`
+        `${hn}/tracks/${seg((vc + datecode + '.' + baseTime).toUpperCase())}/${seg(scoreId || 0)}.bin`
     );
 }
 
@@ -23,7 +29,7 @@ export function oldStatsUrl(vc: ClassName, datecode: Datecode, baseTime: string)
     const hn = process.env.NEXT_PUBLIC_HISTORY_HOST || process.env.NEXT_PUBLIC_WEBSOCKET_HOST || window.location.host;
     return (
         (httpsTest.test(window.location.protocol) || httpsTest.test(process.env.NEXT_PUBLIC_HISTORY_HOST ?? '') || httpsTest.test(process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX ?? '') ? 'https://' : 'http://') +
-        `${hn}/stats/${(vc + datecode + '.' + baseTime).toUpperCase()}.bin`
+        `${hn}/stats/${seg((vc + datecode + '.' + baseTime).toUpperCase())}.bin`
     );
 }
 
@@ -32,7 +38,7 @@ export function oldScoresUrl(vc: ClassName, datecode: Datecode, baseTime: string
     //    console.log('oldScoresUrl', hn);
     return (
         (httpsTest.test(window.location.protocol) || httpsTest.test(process.env.NEXT_PUBLIC_HISTORY_HOST ?? '') || httpsTest.test(process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX ?? '') ? 'https://' : 'http://') +
-        `${hn}/scorehistory/${(vc + datecode + '.' + baseTime).toUpperCase()}/${scoreId ?? 0}.bin`
+        `${hn}/scorehistory/${seg((vc + datecode + '.' + baseTime).toUpperCase())}/${seg(scoreId ?? 0)}.bin`
     );
 }
 
@@ -70,7 +76,7 @@ export function competitionsWebsocketUrl() {
 export function proposedUrl(vc: ClassName, datecode: Datecode) {
     const hn = process.env.NEXT_PUBLIC_WEBSOCKET_HOST || window.location.host;
     if (process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX) {
-        return process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX + hn + '/' + (vc + datecode).toUpperCase();
+        return process.env.NEXT_PUBLIC_WEBSOCKET_PREFIX + hn + '/' + seg((vc + datecode).toUpperCase());
     }
-    return (httpsTest.test(window.location.protocol) || httpsTest.test(process.env.NEXT_PUBLIC_WEBSOCKET_HOST) ? 'wss://' : 'ws://') + hn + '/' + (vc + datecode).toUpperCase();
+    return (httpsTest.test(window.location.protocol) || httpsTest.test(process.env.NEXT_PUBLIC_WEBSOCKET_HOST) ? 'wss://' : 'ws://') + hn + '/' + seg((vc + datecode).toUpperCase());
 }

@@ -4218,7 +4218,7 @@ function setupOgnWebServer(req, res) {
     const [valid, command, channelName, timestampString, pScoreId]: string[] = req?.url?.match(/^\/([a-z]+)\/([a-z0-9_-]+)\.(json|[0-9]+)(\/[0-9.]+|)(\.bin|)$/i) || [false, '', '', '', ''];
     const timestamp = parseInt(timestampString);
     if (valid) {
-        console.log(command, channelName);
+        console.log('%s %s', command, channelName);
         if (channelName in channels) {
             const channel = channels[channelName];
             // Only support returning the scores

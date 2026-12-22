@@ -69,7 +69,7 @@ export class PilotFetchAccumulator {
 // because the FAI search is nationality-scoped, so a pilot switching
 // flag means the previous lookup is no longer authoritative.
 function computeIdSig(pilot: PilotRecord): string {
-    return createHash('sha1')
+    return createHash('sha256')
         .update(
             [
                 (pilot.fullName ?? '').toLowerCase().trim(),
