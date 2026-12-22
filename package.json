@@ -50,7 +50,7 @@
         "geo-tz": "^8.1.6",
         "geographiclib-geodesic": "2.1.1",
         "i18next": "^26.0.8",
-        "js-aprs-fap": "../js-aprs-fap/js-aprs-fap-v2.0.1.tgz",
+        "js-aprs-fap": "^2.0.1",
         "js-aprs-is": ">=1.0.1",
         "kalmanjs": "^1.1.0",
         "lru-cache": "^11.2.4",

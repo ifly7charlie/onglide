@@ -6216,9 +6216,10 @@ iterator.prototype@^1.1.5:
     has-symbols "^1.1.0"
     set-function-name "^2.0.2"
 
-js-aprs-fap@../js-aprs-fap/js-aprs-fap-v2.0.1.tgz:
+js-aprs-fap@^2.0.1:
   version "2.0.1"
-  resolved "../js-aprs-fap/js-aprs-fap-v2.0.1.tgz#cfa7e6b231800a21601d3dd7e1a73f0be405af0c"
+  resolved "https://registry.yarnpkg.com/js-aprs-fap/-/js-aprs-fap-2.0.1.tgz#9057da0f76ac6e17ba4a36a6feccefbd7e4fd454"
+  integrity sha512-7U8CJyHnT6Id8PV8sn5SRv3bXZVg9ZWdOvr+8V4G5+0FM3ncXB7I4WWr0idrnqmCoKHmUNlbpf3TeGiO/NPMQQ==
 
 js-aprs-is@>=1.0.1:
   version "2.0.1"
