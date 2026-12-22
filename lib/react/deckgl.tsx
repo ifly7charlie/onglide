@@ -35,7 +35,14 @@ const ONGLIDE_MAP_STYLE = buildMapStyle();
 // (a cross-origin request with same-origin credentials carries none). Every other
 // request is left untouched for MapLibre's default handling.
 const transformMapRequest = (url: string) => {
-    if (url.includes('rainviewer.com')) {
+    let hostname: string;
+    try {
+        hostname = new URL(url, window.location.href).hostname;
+    } catch (e) {
+        // Not a parseable URL, so not a RainViewer one - leave it for MapLibre to report
+        return undefined;
+    }
+    if (hostname === 'rainviewer.com' || hostname.endsWith('.rainviewer.com')) {
         return {url, credentials: 'same-origin' as const};
     }
     return undefined;

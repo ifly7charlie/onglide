@@ -50,7 +50,7 @@ export function useApiTask(): ApiTaskHandle {
                 setState('loaded');
             })
             .catch((e) => {
-                console.log(`api/task fetch failed for ${className}`, e);
+                console.log('api/task fetch failed for', className, e);
                 setState('error');
             });
     }, [router.isReady, className, state]);

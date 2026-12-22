@@ -40,7 +40,7 @@ async function run() {
                     }
                     index++;
                 }
-                console.log(d, 'skipped to ', index);
+                console.log('%s', d, 'skipped to ', index);
             }
         });
 
